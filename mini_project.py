@@ -58,6 +58,7 @@ while loops, for loops, lists, random, and turtle graphics.
 '''
 import turtle
 import time
+import random
 
 # --- Window Setup ---
 win = turtle.Screen()
@@ -69,8 +70,9 @@ win.tracer(0)
 # --- Score Tracking ---
 score_a = 0
 score_b = 0
-if ball.xcor() < -350:
-    score_b = score_b + 1
+# while score_a or score_b < 7:
+#     for
+
 
 
 
@@ -100,8 +102,10 @@ ball.shape("circle")
 ball.color("white")
 ball.penup()
 ball.goto(0, 0)
-ball.dx = 0.8
-ball.dy = 0.8
+#SPEED OF DA BALL
+ball.dx = 1.0
+ball.dy = 1.0
+
 
 # --- Pen (Score Display) ---
 pen = turtle.Turtle()
@@ -115,19 +119,19 @@ pen.write("Player A: 0  Player B: 0", align="center", font=("Courier", 24, "norm
 # --- Movement Functions ---
 def paddle_a_up():
     y = paddle_a.ycor()
-    if y < 250: paddle_a.sety(y + 50)
+    if y < 250: paddle_a.sety(y + 75)
 
 def paddle_a_down():
     y = paddle_a.ycor()
-    if y > -240: paddle_a.sety(y - 50)
+    if y > -240: paddle_a.sety(y - 75)
 
 def paddle_b_up():
     y = paddle_b.ycor()
-    if y < 250: paddle_b.sety(y + 50)
+    if y < 250: paddle_b.sety(y + 75)
 
 def paddle_b_down():
     y = paddle_b.ycor()
-    if y > -240: paddle_b.sety(y - 50)
+    if y > -240: paddle_b.sety(y - 75)
 
 # --- Keyboard Bindings ---
 win.listen()
@@ -141,21 +145,57 @@ while True:
     win.update()
     ball.setx(ball.xcor() + ball.dx)
     ball.sety(ball.ycor() + ball.dy)
+    
+
+    
 
     # Top/Bottom boundary collision
     if ball.ycor() > 290 or ball.ycor() < -290:
         ball.dy *= -1
 
     # Right/Left boundary (Scoring)
-    if ball.xcor() > 350 or ball.xcor() < -350:
+    if ball.xcor() > 390:
+        score_a += 1
         ball.goto(0, 0)
         ball.dx *= -1
-        
+        pen.clear()
+        pen.write(f"Player A: {score_a}  Player B: {score_b}",
+            align="center", font=("Courier", 24, "normal"))
+
+    if ball.xcor() < -390:
+        score_b += 1
+        ball.goto(0, 0)
+        ball.dx *= -1
+        pen.clear()
+        pen.write(f"Player A: {score_a}  Player B: {score_b}",
+              align="center", font=("Courier", 24, "normal"))
+
 
     # Paddle collision
-    if (340 < ball.xcor() < 350 and ball.ycor() < paddle_b.ycor() + 50 and ball.ycor() > paddle_b.ycor() - 50) or \
-       (-350 < ball.xcor() < -340 and ball.ycor() < paddle_a.ycor() + 50 and ball.ycor() > paddle_a.ycor() - 50):
+    if (340 < ball.xcor() < 360 and ball.ycor() < paddle_b.ycor() + 50 and ball.ycor() > paddle_b.ycor() - 50) or \
+       (-360 < ball.xcor() < -340 and ball.ycor() < paddle_a.ycor() + 50 and ball.ycor() > paddle_a.ycor() - 50):
         ball.dx *= -1
+
+    
         
     time.sleep(0.001)
+
+
+    if score_b >= 10:
+        pen.goto(0,0)
+        pen.write("Player B Wins",
+                align = "center",
+                font=("Courier", 30, "normal"))
+        break
+
+    if score_a >= 10:
+        pen.goto(0, 0)
+        pen.write("Player A Wins!",
+              align="center",
+              font=("Courier", 30, "normal"))
+        break
+turtle.done()
+    
+
+    
 
